@@ -1,0 +1,48 @@
+--- a/hy3dgen/shapegen/models/autoencoders/volume_decoders.py	2026-12-17 11:41:19.400902769 +0000
++++ b/hy3dgen/shapegen/models/autoencoders/volume_decoders.py	2026-12-17 03:10:54.825004008 +0000
+@@ -78,7 +78,7 @@
+ 
+         # 应用切片并恢复维度
+         padded = padded.squeeze(0).squeeze(0)
+-        sliced = padded[slice_dims]
++        sliced = padded[tuple(slice_dims)]
+         return sliced
+ 
+     # 获取各方向邻居（确保维度一致）
+@@ -259,7 +259,7 @@
+                 next_index = dilate(next_index.unsqueeze(0)).squeeze(0)
+             nidx = torch.where(next_index > 0)
+ 
+-            next_points = torch.stack(nidx, dim=1)
++            next_points = torch.stack(nidx, dim=1).to(torch.float32)
+             next_points = (next_points * torch.tensor(resolution, dtype=next_points.dtype, device=device) +
+                            torch.tensor(bbox_min, dtype=next_points.dtype, device=device))
+             batch_logits = []
+@@ -272,7 +272,8 @@
+             grid_logits = torch.cat(batch_logits, dim=1)
+             next_logits[nidx] = grid_logits[0, ..., 0]
+             grid_logits = next_logits.unsqueeze(0)
+-        grid_logits[grid_logits == -10000.] = float('nan')
++        grid_logits = grid_logits.float()
++        grid_logits[grid_logits < -9000.] = float('nan')
+ 
+         return grid_logits
+ 
+@@ -391,7 +392,7 @@
+                 next_index = dilate(next_index.unsqueeze(0)).squeeze(0)
+             nidx = torch.where(next_index > 0)
+ 
+-            next_points = torch.stack(nidx, dim=1)
++            next_points = torch.stack(nidx, dim=1).to(torch.float32)
+             next_points = (next_points * torch.tensor(resolution, dtype=torch.float32, device=device) +
+                            torch.tensor(bbox_min, dtype=torch.float32, device=device))
+ 
+@@ -430,6 +431,7 @@
+             next_logits[nidx] = grid_logits
+             grid_logits = next_logits.unsqueeze(0)
+ 
+-        grid_logits[grid_logits == -10000.] = float('nan')
++        grid_logits = grid_logits.float()
++        grid_logits[grid_logits < -9000.] = float('nan')
+ 
+         return grid_logits
