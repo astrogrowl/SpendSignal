@@ -37,7 +37,7 @@ The cost: each new creature needs a written spec. The kit is reusable, and the f
 
 ## Fire dragon numbers
 
-- Body 14,288, Wings 3,920 and Glow 1,960 triangles: 20,168 in total.
+- Body 14,288, Wings 3,920 and Glow 1,648 triangles: 19,856 in total, so the whole rig is under 20k.
 - 31 bones; the root is `HumanoidRootPart`; one bone per vertex.
 - About 16 studs long, 19 studs across the wings, and 11 studs tall (1 unit = 1 stud).
 

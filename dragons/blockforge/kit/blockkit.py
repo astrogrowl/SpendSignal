@@ -248,6 +248,7 @@ class Kit:
                     cc = (a + b)/2 + n*(h/2 - 0.005)
                     bmg = bmesh.new(); bmesh.ops.create_cube(bmg, size=1.0)
                     bmesh.ops.scale(bmg, vec=V((wd, L, h)), verts=bmg.verts)
+                    bmesh.ops.delete(bmg, geom=[q for q in bmg.faces if q.normal.z < -0.9], context='FACES_ONLY')
                     bmesh.ops.transform(bmg, matrix=M.Translation(cc) @ Rf.to_4x4(), verts=bmg.verts)
                     bmg.normal_update(); self._commit(bmg, m, bone, False, 'glow'); bmg.free()
         return (c, n, scale*1.35)
