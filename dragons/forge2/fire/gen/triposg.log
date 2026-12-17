@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/user/SpendSignal/dragons/forge2/tools/gen.py", line 45, in <module>
+    src = c.predict(handle_file(v('threequarter.png')), seed, 50, 7.0, False, 200000, api_name='/image_to_3d')
+  File "/root/gvenv/lib/python3.13/site-packages/gradio_client/client.py", line 606, in predict
+    ).result()
+      ~~~~~~^^
+  File "/root/gvenv/lib/python3.13/site-packages/gradio_client/client.py", line 1707, in result
+    return super().result(timeout=timeout)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/root/gvenv/lib/python3.13/site-packages/gradio_client/client.py", line 1233, in _inner
+    predictions = _predict(*data, **kwargs)
+  File "/root/gvenv/lib/python3.13/site-packages/gradio_client/client.py", line 1356, in _predict
+    raise AppError(message=message, **result)
+gradio_client.exceptions.AppError: RuntimeError
+triposg exit=1

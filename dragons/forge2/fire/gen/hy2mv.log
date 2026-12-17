@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/user/SpendSignal/dragons/forge2/tools/gen.py", line 25, in <module>
+    r = c.predict(None, None, handle_file(v('front.png')), handle_file(v('back.png')),
+                  handle_file(v(L)), handle_file(v(R)), 30, 5.0, seed, 384, True, 8000, False,
+                  api_name='/shape_generation')
+  File "/root/gvenv/lib/python3.13/site-packages/gradio_client/client.py", line 606, in predict
+    ).result()
+      ~~~~~~^^
+  File "/root/gvenv/lib/python3.13/site-packages/gradio_client/client.py", line 1707, in result
+    return super().result(timeout=timeout)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/root/gvenv/lib/python3.13/site-packages/gradio_client/client.py", line 1233, in _inner
+    predictions = _predict(*data, **kwargs)
+  File "/root/gvenv/lib/python3.13/site-packages/gradio_client/client.py", line 1356, in _predict
+    raise AppError(message=message, **result)
+gradio_client.exceptions.AppError: 'You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens'
+hy2mv exit=1

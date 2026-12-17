@@ -1,0 +1,3 @@
+{'model': {'shapegen': 'tencent/Hunyuan3D-2.1/hunyuan3d-dit-v2-1', 'texgen': 'tencent/Hunyuan3D-2.1'}, 'params': {'caption': None, 'steps': 30, 'guidance_scale': 5.0, 'seed': 1234, 'octree_resolution': 384, 'check_box_rembg': True, 'num_chunks': 8000}, 'number_of_faces': 359762, 'number_of_vertices': 179877, 'time': {'remove background': 0.980013370513916, 'shape generation': 31.03012752532959, 'export to trimesh': 0.0866994857788086, 'total': 32.0983681678772}}
+OK hy21 fire/gen/hy21_1234.glb 6476932 34s
+hy21 exit=0
