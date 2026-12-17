@@ -2,3 +2,4 @@
 public/localstorage.json
 *.env
 .env*
+__pycache__/

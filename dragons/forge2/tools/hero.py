@@ -21,7 +21,7 @@ root.matrix_world = Matrix.Scale(S, 4) @ Matrix.Translation(V((-(lo[0]+hi[0])/2,
 bpy.context.view_layer.update()
 for o in obs:
     for p in o.data.polygons: p.use_smooth = False
-sun = K.stage(ground=True, sky=True, sun_dir=(-0.5, -0.8, 0.95), clouds_toward=(math.sin(math.radians(az)), -math.cos(math.radians(az))))
+sun = K.stage(ground=True, sky=True, sun_dir=(0.35, -1.0, 1.15), clouds_toward=(math.sin(math.radians(az)), -math.cos(math.radians(az))))
 ext = (hi - lo) * S
 tgt = V((0, 0, ext[2] * 0.48))
 d = V((math.sin(math.radians(az)) * math.cos(math.radians(el)), -math.cos(math.radians(az)) * math.cos(math.radians(el)), math.sin(math.radians(el))))

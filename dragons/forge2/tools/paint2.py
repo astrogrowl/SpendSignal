@@ -7,12 +7,12 @@ im = cv2.cvtColor(cv2.imread(raw), cv2.COLOR_BGR2RGB)
 hsv = cv2.cvtColor(im, cv2.COLOR_RGB2HSV_FULL).astype(np.float32)
 h, s, v = hsv[..., 0] * 360 / 256, hsv[..., 1] / 255, hsv[..., 2] / 255
 MATS = [  # name, rgb, glow
-    ('horn',    (0x2c, 0x25, 0x29), 0),
-    ('red',     (0xe0, 0x1a, 0x1e), 0),
-    ('darkred', (0xa3, 0x0c, 0x10), 0),
-    ('orange',  (0xff, 0x86, 0x00), 0),
+    ('horn',    (0x4a, 0x3e, 0x47), 0),
+    ('red',     (0xc8, 0x16, 0x1b), 0),
+    ('darkred', (0x8c, 0x0a, 0x0e), 0),
+    ('orange',  (0xf5, 0x78, 0x00), 0),
     ('yellow',  (0xff, 0xd4, 0x1c), 1),
-    ('amber',   (0xff, 0xa8, 0x12), 0),
+    ('amber',   (0xf2, 0x98, 0x10), 0),
 ]
 lab = np.full(h.shape, 1, np.int32)
 reddish = (h < 14) | (h > 330)
@@ -20,7 +20,8 @@ lab[reddish & (v < 0.62)] = 2
 lab[(h >= 14) & (h < 36)] = 3
 lab[(h >= 36) & (h < 70)] = 5
 lab[(h >= 49) & (h < 70) & (v > 0.8) & (s > 0.5)] = 4
-lab[(v < 0.36) | ((s < 0.32) & (v < 0.7))] = 0
+lab[(s < 0.45) & (v < 0.78)] = 0
+lab[(v < 0.36) & (s >= 0.45)] = 2
 # majority filter then drop specks smaller than ~40 texels
 K = len(MATS)
 for it in range(2):

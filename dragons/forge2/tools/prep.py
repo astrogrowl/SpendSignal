@@ -24,6 +24,38 @@ bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
 # symmetrize: keep -X half (creature's right), mirror to +X
 bmesh.ops.symmetrize(bm, input=bm.verts[:] + bm.edges[:] + bm.faces[:], direction='X', dist=1e-4)
 bm.to_mesh(me); bm.free()
+import os
+SM = int(os.environ.get('SMOOTH', '0'))
+if SM:
+    # volume-preserving (Taubin-style) smoothing: alternate shrink / inflate passes
+    for i in range(SM):
+        m = o.modifiers.new('s', 'SMOOTH'); m.factor = 0.6; m.iterations = 1
+        bpy.ops.object.modifier_apply(modifier='s')
+        m = o.modifiers.new('s', 'SMOOTH'); m.factor = -0.63; m.iterations = 1
+        bpy.ops.object.modifier_apply(modifier='s')
+PRE = int(os.environ.get('PRE', '0'))
+if PRE:
+    n0 = sum(len(p.vertices) - 2 for p in me.polygons)
+    m = o.modifiers.new('pre', 'DECIMATE'); m.ratio = PRE / n0; m.use_symmetry = True; m.symmetry_axis = 'X'
+    bpy.ops.object.modifier_apply(modifier='pre')
+FACET = int(os.environ.get('FACET', '0'))
+if FACET:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import facet, time
+    t0 = time.time()
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces[:]); bm.to_mesh(me); bm.free()
+    Vv = np.array([v.co for v in me.vertices]); Ff = np.array([list(p.vertices) for p in me.polygons])
+    lab, prox, dd = facet.vsa(Vv, Ff, FACET, iters=int(os.environ.get('VSA_IT', '8')))
+    Vn = facet.flatten(Vv, Ff, lab, prox, dd, max_move=float(os.environ.get('MAXMOVE', '0.015')))
+    for i, v in enumerate(me.vertices): v.co = Vn[i]
+    me.update()
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.symmetrize(bm, input=bm.verts[:] + bm.edges[:] + bm.faces[:], direction='X', dist=1e-4)
+    bmesh.ops.dissolve_limit(bm, angle_limit=np.radians(float(os.environ.get('DISSOLVE', '3'))),
+                             verts=bm.verts[:], edges=bm.edges[:], delimit=set())
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.to_mesh(me); bm.free()
+    print('facet', FACET, 'regions, tris now', len(me.polygons), round(time.time() - t0), 's', flush=True)
 n0 = sum(len(p.vertices) - 2 for p in me.polygons)
 m = o.modifiers.new('dec', 'DECIMATE'); m.decimate_type = 'COLLAPSE'
 m.ratio = target / n0; m.use_symmetry = True; m.symmetry_axis = 'X'; m.use_collapse_triangulate = True
