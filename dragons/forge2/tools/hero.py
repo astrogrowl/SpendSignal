@@ -28,5 +28,6 @@ d = V((math.sin(math.radians(az)) * math.cos(math.radians(el)), -math.cos(math.r
 dist = max(ext) * 2.35
 K.camera(tgt + d * dist, tgt, lens=50)
 K.setup_render(res=(res, int(res * 2 / 3)), samples=64, bloom=True)
+bpy.context.scene.view_settings.exposure = -0.75
 K.render(out)
 print('OK', out)
